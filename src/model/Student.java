@@ -11,6 +11,7 @@ public class Student implements Serializable {
     private String mountainCode;
     private double tuitionFee;
 
+
     public Student() {
     }
 
@@ -73,7 +74,7 @@ public class Student implements Serializable {
 
     @Override
     public String toString() {
-        return String.format("| %-10s | %-20s | %-11s | %-13s | %,12.0f |",
-                studentID, name, phoneNumber, mountainCode, tuitionFee);
+        return String.format("| %-10s | %-20s | %-20s | %-11s | %-13s | %,11.0f |",
+                studentID, name, email, phoneNumber, mountainCode, tuitionFee);
     }
 }

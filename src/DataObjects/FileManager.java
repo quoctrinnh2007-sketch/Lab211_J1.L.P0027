@@ -27,7 +27,7 @@ public class FileManager {
         if (!Files.exists(p)) {
             return Collections.emptyList();
         }
-        return Files.readAllLines(p, StandardCharsets.UTF_8); // OK trên JDK 8
+        return Files.readAllLines(p, StandardCharsets.UTF_8);
     }
 
     public void saveDataToFile(String data) throws java.io.IOException {

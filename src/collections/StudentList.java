@@ -6,19 +6,13 @@ import java.text.DecimalFormat;
 import model.Student;
 import java.util.Scanner;
 import tool.Inputter;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.util.HashMap;
 import model.StatisticalInfo;
 import utils.Menu;
 
 public class StudentList {
 
-    private static final String REG_PATH = "src/data/registrations.txt";
-    private static final StudentTextDAO STORE = new StudentTextDAO(REG_PATH);
+    private static final StudentTextDAO STORE = new StudentTextDAO();
 
     private static boolean isSaved = true;
     public static ArrayList<Student> students = new ArrayList<>();
@@ -174,13 +168,13 @@ public class StudentList {
         if (students.isEmpty()) {
             System.out.println("No students have registered yet.");
         } else {
-            System.out.println("---------------------------------------------------------------------------------");
-            System.out.println("| Student ID | Name                 | Phone       | Mountain Code | Tuition Fee |");
-            System.out.println("---------------------------------------------------------------------------------");
+            System.out.println("---------------------------------------------------------------------------------------------------------------");
+            System.out.println("| Student ID | Name                 | Email                | Phone       | Mountain Code | Tuition Fee |");
+            System.out.println("---------------------------------------------------------------------------------------------------------------");
             for (Student student : students) {
                 System.out.println(student);
             }
-            System.out.println("---------------------------------------------------------------------------------");
+            System.out.println("---------------------------------------------------------------------------------------------------------------");
         }
     }
 
@@ -271,20 +265,13 @@ public class StudentList {
         }
     }
 
-    public static void showCurrent(Student student) {
-        System.out.println("---------------------------------------------------------------------------------");
-        System.out.println("| Student ID  | Name               | Phone        | Mountain Code | Tuition Fee |");
-        System.out.println("---------------------------------------------------------------------------------");
-        System.out.println(student);
-        System.out.println("---------------------------------------------------------------------------------");
-    }
-
     public static void showDetails(Student student) {
         System.out.println("Student Details:");
         System.out.println("--------------------------------------------------");
         System.out.println("Student ID: " + student.getStudentID());
         System.out.println("Name      : " + student.getName());
         System.out.println("Phone     : " + student.getPhoneNumber());
+        System.out.println("Email     : " + student.getEmail());
         System.out.println("Mountain  : " + student.getMountainCode());
         System.out.println("Fee       : " + formatTuitionFee(student.getTuitionFee()));
         System.out.println("--------------------------------------------------");
@@ -303,7 +290,7 @@ public class StudentList {
         if (message.equalsIgnoreCase("Y")) {
             writeToFile();
             isSaved = true;
-            System.out.println("Registration data has been successfully saved to `registrations.dat`.");
+            System.out.println("Registration data has been successfully saved to `registrations.txt`.");
         } else {
             System.out.println("Saving process is cancelled.");
         }

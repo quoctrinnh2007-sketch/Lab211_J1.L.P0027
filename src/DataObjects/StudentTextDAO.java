@@ -4,22 +4,29 @@
  */
 package DataObjects;
 
-import DataObjects.FileManager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import model.Student;
+
 /**
  *
  * @author phuquoc
  */
 
 public class StudentTextDAO {
+
+    private static final String REG_PATH = "test/registrations.txt";
     private final FileManager fm;
 
-    public StudentTextDAO(String path) { this.fm = new FileManager(path); }
+    public StudentTextDAO(String path) {
+        this.fm = new FileManager(path);
+    }
 
-    // Ghi toàn bộ students ra CSV (không header – giống mẫu bạn đưa)
+    public StudentTextDAO() {
+        this.fm = new FileManager(REG_PATH);
+    }
+
     public void writeAll(List<Student> students) throws Exception {
         StringBuilder sb = new StringBuilder();
         for (Student s : students) {
@@ -33,9 +40,13 @@ public class StudentTextDAO {
         List<String> lines = fm.readDataFromFile();
         List<Student> out = new ArrayList<>();
         for (String line : lines) {
-            if (line == null || (line = line.trim()).isEmpty()) continue;
+            if (line == null || (line = line.trim()).isEmpty()) {
+                continue;
+            }
             Student s = fromCsv(line);
-            if (s != null) out.add(s);
+            if (s != null) {
+                out.add(s);
+            }
         }
         return out;
     }
@@ -55,12 +66,17 @@ public class StudentTextDAO {
 
     private static Student fromCsv(String line) {
         String[] p = line.split(",", -1);
-        if (p.length < 6) return null;
+        if (p.length < 6) {
+            return null;
+        }
         double fee;
-        try { fee = Double.parseDouble(p[5].trim().replace(",", "")); }
-        catch (NumberFormatException e) { return null; }
+        try {
+            fee = Double.parseDouble(p[5].trim().replace(",", ""));
+        } catch (NumberFormatException e) {
+            return null;
+        }
         return new Student(
-            p[0].trim(), p[1].trim(), p[2].trim(), p[3].trim(), p[4].trim(), fee
+                p[0].trim(), p[1].trim(), p[2].trim(), p[3].trim(), p[4].trim(), fee
         );
     }
 

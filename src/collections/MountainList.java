@@ -33,7 +33,7 @@ public class MountainList {
     }
 
     public static ArrayList<Mountain> readFromFile() {
-        String pathFile = "src/data/MountainList.csv";
+        String pathFile = "test/MountainList.csv";
         try ( BufferedReader br = new BufferedReader(new FileReader(pathFile))) {
             mountains.clear();
             

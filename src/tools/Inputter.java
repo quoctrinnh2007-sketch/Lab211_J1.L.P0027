@@ -4,20 +4,21 @@ import java.util.UUID;
 import java.util.Scanner;
 import collections.MountainList;
 
-
 public class Inputter {
+
+    
+    private static final Scanner SC = new Scanner(System.in);
 
     Boolean check = false;
     int choice = 0;
 
     public static String inputCampus() {
         int choice;
-        Scanner sc = new Scanner(System.in);
         String campus = "";
         do {
             System.out.println("Choose your campus: ");
-            choice = sc.nextInt();
-            sc.nextLine();
+            choice = SC.nextInt();
+            SC.nextLine(); // consume newline
             switch (choice) {
                 case 1:
                     campus = "HE";
@@ -52,49 +53,28 @@ public class Inputter {
         return input.matches(regex);
     }
 
-    public static String inputName() {
-        Scanner sc = new Scanner(System.in);
-        String name = "";
+    private static String inputAndLoop(String message, String pattern) {
+        String result;
         while (true) {
-            System.out.println("Enter your name: ");
-            name = sc.nextLine();
-            if (isValid(name, Acceptable.NAME_VALID)) {
-                break;
-            } else {
-                System.out.println("Your name is invalid, please try again!!!");
+            System.out.print(message);
+            result = SC.nextLine().trim();
+            if (isValid(result, pattern)) {
+                return result;
             }
+            System.out.println("Invalid input, please try again!");
         }
-        return name;
+    }
+
+    public static String inputName() {
+        return inputAndLoop("Enter your name: ", Acceptable.NAME_VALID);
     }
 
     public static String inputPhoneNumber() {
-        Scanner sc = new Scanner(System.in);
-        String phoneNumber = "";
-        while (true) {
-            System.out.println("Enter your phone number: ");
-            phoneNumber = sc.nextLine();
-            if (isValid(phoneNumber, Acceptable.PHONE_VALID)) {
-                break;
-            } else {
-                System.out.println("Your phone number is invalid, please try again!!!");
-            }
-        }
-        return phoneNumber;
+        return inputAndLoop("Enter your phone number: ", Acceptable.PHONE_VALID);
     }
 
     public static String inputEmail() {
-        Scanner sc = new Scanner(System.in);
-        String email = "";
-        while (true) {
-            System.out.println("Enter your email: ");
-            email = sc.nextLine();
-            if (isValid(email, Acceptable.EMAIL_VALID)) {
-                break;
-            } else {
-                System.out.println("Your email is invalid, please try again!!!");
-            }
-        }
-        return email;
+        return inputAndLoop("Enter your email: ", Acceptable.EMAIL_VALID);
     }
 
     public static double tuitionFee(String phoneNumber) {
@@ -107,11 +87,10 @@ public class Inputter {
     }
 
     public static String mountainCode() {
-        Scanner sc = new Scanner(System.in);
         String mountainCode;
         while (true) {
             System.out.println("Choose your mountain code: ");
-            mountainCode = sc.nextLine();
+            mountainCode = SC.nextLine();
             if (MountainList.isValidMountainCode(mountainCode)) {
                 break;
             } else {
